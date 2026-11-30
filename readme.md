@@ -125,3 +125,9 @@ La actividad de salas públicas es agregada y visible en el catálogo. Para sala
 Tarjetas sin portada ni reglas/formularios completos: categoría, acceso, propósito breve, integrantes, actividad y moderación. Botón contextual: Unirme, Solicitar ingreso, Solicitud pendiente (deshabilitado), Abrir chat o Ver sala. Aceptar una invitación pasa por las reglas. Las salas públicas originales también permiten unirse desde la ficha mediante `core.unirme_a_sala`. Reglas, edición del propietario y tema semanal se muestran en la ficha independiente. No se cambian las cinco vistas ni sus controles de acceso.
 
 Pruebas: `tests/directorio-model.test.mjs` cubre filtros y estados de botones. `tests/explorar-actividad.sql` revierte sus fixtures y cubre autores únicos, ventana temporal, exclusión de mensajes ocultos/retirados/futuros, estado sin mensajes, catálogo anónimo, privacidad previa a aprobación y actividad posterior al ingreso.
+
+### Resumen diario con actividad (dev)
+
+El cierre diario conserva los días revisados como registros internos, incluidos los vacíos, para avanzar sin atascarse tras días inactivos. Solo los registros con mensajes positivos y canales públicos todavía visibles se devuelven por `core.plaza_dev_feed`, tanto para Plaza como para Core. Los vacíos anteriores quedan fuera del Feed sin borrar sus datos.
+
+Pruebas transaccionales: `tests/resumen-diario.sql` y `tests/resumen-sin-actividad.sql`; ambas deshacen todos sus fixtures. El cron existente sigue comprobando el día cerrado en America/Santiago cada hora a los diez minutos, sin duplicados.
