@@ -6,6 +6,7 @@ declare ids uuid[]:=array[]::uuid[]; perfil uuid; otro uuid; sid uuid; i int; j 
 begin
  select id into perfil from core.perfiles order by id limit 1;
  select id into otro from core.perfiles where id<>perfil order by id limit 1;
+ delete from core.plaza_dev_resumenes where dia=fecha;
  dia_inicio:=fecha::timestamp at time zone 'America/Santiago';
  for i in 1..5 loop
   insert into core.salas(slug,nombre,tipo,activa,numero) values(

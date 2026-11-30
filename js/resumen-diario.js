@@ -28,7 +28,7 @@
         const social=nodo('div','');tarjeta.append(social);lista.append(tarjeta);
         interacciones.then(m=>m.montarInteracciones(social,post,cliente)).catch(()=>{social.textContent='No se pudieron cargar las interacciones.';});
       });
-      estado.textContent=data.length ? 'Una publicación por día cerrado · horario de Chile.' : 'El primer resumen aparecerá al cerrar el día.';
+      estado.textContent=data.length ? 'Un resumen por día con actividad · horario de Chile.' : 'Sin actividad que reportar. Publicaremos un resumen cuando haya mensajes en canales públicos al cerrar el día.';
     } catch { if(actual===version) estado.textContent='No se pudieron cargar los resúmenes. Vuelve a abrir Feed para reintentar.'; }
   }
   document.querySelectorAll('[data-seccion="feed"]').forEach(b=>b.addEventListener('click',cargar));
