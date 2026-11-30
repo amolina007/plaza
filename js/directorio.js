@@ -186,7 +186,7 @@
     status.textContent = 'Consultando los canales de Core…';
     list.setAttribute('aria-busy','true'); $('actualizar').disabled = true;
     try {
-      const { data, error } = await db.rpc('plaza_dev_explorar_actividad');
+      const { data, error } = await db.rpc('plaza_dev_explorar_demo_chile');
       if (error || !Array.isArray(data)) throw error || new Error('Respuesta inválida');
       if (turn !== generation) return;
       rows = data; loaded = true;
